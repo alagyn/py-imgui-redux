@@ -1,12 +1,15 @@
+#include "imgui.h"
 #include <bind-imgui/imgui-modules.h>
 #include <bind-imgui/texture.h>
 #include <binder/struct-utility.h>
 
 #include <binder/wraps.h>
+#include <pybind11/detail/common.h>
 
 void init_drawlist(py::module& m)
 {
     py::class_<ImDrawList>(m, "ImDrawList")
+
         // TODO buffers
         .RW(ImDrawList, Flags)
         // Ignoring internals
@@ -21,15 +24,28 @@ void init_drawlist(py::module& m)
         .def(DEF(ImDrawList, PopClipRect))
         .def(DEF(ImDrawList, PushTexture))
         .def(DEF(ImDrawList, PopTexture))
+        .def(DEF(ImDrawList, PushDrawFlag), "flags"_a, "enabled"_a)
+        .def(DEF(ImDrawList, PopDrawFlag))
+        .def(DEF(ImDrawList, GetClipRectMin))
+        .def(DEF(ImDrawList, GetClipRectMax))
+
         // Primitives
-        .def(DEF(ImDrawList, AddLine), "p1"_a, "p2"_a, "col"_a, "thickness"_a = 1.0f)
+        .def(
+            DEF(ImDrawList, AddLine),
+            "p1"_a,
+            "p2"_a,
+            "col"_a,
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
+        )
         .def(
             DEF(ImDrawList, AddLineH),
             "min_x"_a,
             "max_x"_a,
             "y"_a,
             "col"_a,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(
             DEF(ImDrawList, AddLineV),
@@ -37,10 +53,14 @@ void init_drawlist(py::module& m)
             "min_y"_a,
             "max_y"_a,
             "col"_a,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(
-            DEF(ImDrawList, AddRect),
+            "AddRect",
+            py::overload_cast<const ImVec2&, const ImVec2&, ImU32, float, float, ImDrawFlags>(
+                &ImDrawList::AddRect
+            ),
             "p_min"_a,
             "p_max"_a,
             "col"_a,
@@ -72,7 +92,8 @@ void init_drawlist(py::module& m)
             "p3"_a,
             "p4"_a,
             "col"_a,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(DEF(ImDrawList, AddQuadFilled), "p1"_a, "p2"_a, "p3"_a, "p4"_a, "col"_a)
         .def(
@@ -81,7 +102,8 @@ void init_drawlist(py::module& m)
             "p2"_a,
             "p3"_a,
             "col"_a,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(DEF(ImDrawList, AddTriangleFilled), "p1"_a, "p2"_a, "p3"_a, "col"_a)
         .def(
@@ -90,7 +112,8 @@ void init_drawlist(py::module& m)
             "radius"_a,
             "col"_a,
             "num_segments"_a = 0,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(
             DEF(ImDrawList, AddCircleFilled),
@@ -105,7 +128,8 @@ void init_drawlist(py::module& m)
             "radius"_a,
             "col"_a,
             "num_segments"_a,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(
             DEF(ImDrawList, AddNgonFilled),
@@ -121,7 +145,8 @@ void init_drawlist(py::module& m)
             "col"_a,
             "rot"_a = 0.0f,
             "num_segments"_a = 0,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(
             DEF(ImDrawList, AddEllipseFilled),
@@ -188,23 +213,31 @@ void init_drawlist(py::module& m)
             "points"_a,
             "col"_a,
             "thickness"_a,
-            "flags"_a
+            "flags"_a = 0
         )
         .def(
             "AddConvexPolyFilled",
-            [](ImDrawList* self, Vec2ListPtr points, ImU32 col)
+            [](ImDrawList* self, Vec2ListPtr points, ImU32 col, ImDrawFlags flags)
             {
-                self->AddConvexPolyFilled(points->data(), points->size(), col);
+                self->AddConvexPolyFilled(
+                    points->data(),
+                    points->size(),
+                    col,
+                    flags
+                );
             },
             "points"_a,
-            "col"_a
+            "col"_a,
+            "flags"_a = 0
         )
         .def(
             "AddConcavePolyFilled",
             [](ImDrawList* self, Vec2ListPtr points, ImU32 col)
             {
                 self->AddConcavePolyFilled(points->data(), points->size(), col);
-            }
+            },
+            "points"_a,
+            "col"_a
         )
         .def(
             DEF(ImDrawList, AddBezierCubic),
@@ -214,7 +247,8 @@ void init_drawlist(py::module& m)
             "p4"_a,
             "col"_a,
             "thickness"_a,
-            "num_segments"_a = 0
+            "num_segments"_a = 0,
+            "flags"_a = 0
         )
         .def(
             DEF(ImDrawList, AddBezierQuadratic),
@@ -223,7 +257,8 @@ void init_drawlist(py::module& m)
             "p3"_a,
             "col"_a,
             "thickness"_a,
-            "num_segments"_a = 0
+            "num_segments"_a = 0,
+            "flags"_a = 0
         )
         // Image Primitives
         .def(
@@ -325,10 +360,11 @@ void init_drawlist(py::module& m)
         .def(DEF(ImDrawList, PathClear))
         .def(DEF(ImDrawList, PathLineTo), "pos"_a)
         .def(DEF(ImDrawList, PathLineToMergeDuplicate), "pos"_a)
-        .def(DEF(ImDrawList, PathFillConvex), "col"_a)
+        .def(DEF(ImDrawList, PathFillConvex), "col"_a, "flags"_a = 0)
         .def(DEF(ImDrawList, PathFillConcave), "col"_a)
         .def(
-            DEF(ImDrawList, PathStroke),
+            "PathStroke",
+            py::overload_cast<ImU32, float, ImDrawFlags>(&ImDrawList::PathStroke),
             "col"_a,
             "thickness"_a = 1.0f,
             "flags"_a = 0

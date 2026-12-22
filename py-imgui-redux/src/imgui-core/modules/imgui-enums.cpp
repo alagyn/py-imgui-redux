@@ -51,7 +51,8 @@ void init_imgui_enums(py::module& m)
         .VALUE(ImGui, ItemFlags, Disabled)
         .VALUE(ImGui, ItemFlags, LiveEditOnInputText)
         .VALUE(ImGui, ItemFlags, LiveEditOnInputScalar)
-        .VALUE(ImGui, ItemFlags, LiveEditOnInput);
+        .VALUE(ImGui, ItemFlags, LiveEditOnInput)
+        .VALUE(ImGui, ItemFlags, MixedValue);
 
     ENUM(ImGui, InputTextFlags)
         // Basic filters
@@ -695,26 +696,34 @@ void init_imgui_enums(py::module& m)
     ENUM(Im, DrawFlags)
         .RAW_VALUE(None_, ImDrawFlags_None)
         .VALUE(Im, DrawFlags, Closed)
-        .VALUE(Im, DrawFlags, RoundCornersTopLeft)
-        .VALUE(Im, DrawFlags, RoundCornersTopRight)
-        .VALUE(Im, DrawFlags, RoundCornersBottomLeft)
-        .VALUE(Im, DrawFlags, RoundCornersBottomRight)
-        .VALUE(Im, DrawFlags, RoundCornersNone)
-        .VALUE(Im, DrawFlags, RoundCornersTop)
-        .VALUE(Im, DrawFlags, RoundCornersBottom)
-        .VALUE(Im, DrawFlags, RoundCornersLeft)
-        .VALUE(Im, DrawFlags, RoundCornersRight)
-        .VALUE(Im, DrawFlags, RoundCornersAll)
-        .VALUE(Im, DrawFlags, RoundCornersDefault_)
-        .VALUE(Im, DrawFlags, RoundCornersMask_);
-
-    ENUM(Im, DrawListFlags)
-        .RAW_VALUE(None_, ImDrawListFlags_None)
-        .VALUE(Im, DrawListFlags, AntiAliasedLines)
-        .VALUE(Im, DrawListFlags, AntiAliasedLinesUseTex)
-        .VALUE(Im, DrawListFlags, AntiAliasedFill)
-        .VALUE(Im, DrawListFlags, AllowVtxOffset)
-        .VALUE(Im, DrawListFlags, TextNoPixelSnap);
+        .VALUE(Im, DrawFlags, RoundTopLeft)
+        .VALUE(Im, DrawFlags, RoundTopRight)
+        .VALUE(Im, DrawFlags, RoundBottomLeft)
+        .VALUE(Im, DrawFlags, RoundBottomRight)
+        .VALUE(Im, DrawFlags, RoundNone)
+        .VALUE(Im, DrawFlags, RoundAll)
+        .VALUE(Im, DrawFlags, RoundTop)
+        .VALUE(Im, DrawFlags, RoundBottom)
+        .VALUE(Im, DrawFlags, RoundLeft)
+        .VALUE(Im, DrawFlags, RoundRight)
+        // Stroke options
+        .VALUE(Im, DrawFlags, Closed)
+        .VALUE(Im, DrawFlags, JoinMiter)
+        .VALUE(Im, DrawFlags, CapSquare)
+        // Anti-aliasing
+        .VALUE(Im, DrawFlags, AAFill)
+        .VALUE(Im, DrawFlags, AALines)
+        .VALUE(Im, DrawFlags, AALineEnds)
+        // Stroke position
+        .VALUE(Im, DrawFlags, StrokeInside)
+        .VALUE(Im, DrawFlags, StrokeCenter)
+        .VALUE(Im, DrawFlags, StrokeCenterBiased)
+        .VALUE(Im, DrawFlags, StrokeOutside)
+        .VALUE(Im, DrawFlags, StrokeLegacy)
+        // Other options
+        .VALUE(Im, DrawFlags, TextNoPixelSnap)
+        .VALUE(Im, DrawFlags, UseTexForRoundCorners)
+        .VALUE(Im, DrawFlags, UseVtxOffset);
 
     ENUM(ImGui, ViewportFlags)
         .RAW_VALUE(None_, ImGuiViewportFlags_None)
