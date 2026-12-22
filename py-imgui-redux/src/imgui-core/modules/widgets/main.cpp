@@ -1,3 +1,4 @@
+#include "imgui.h"
 #include <bind-imgui/imgui-modules.h>
 #include <binder/wraps.h>
 
@@ -345,11 +346,18 @@ void init_widgets_main(py::module& m)
     QUICK(IsAnyItemHovered);
     QUICK(IsAnyItemActive);
     QUICK(IsAnyItemFocused);
+    QUICK(IsItemDisabled);
     QUICK(GetItemID);
     QUICK(GetItemRectMin);
     QUICK(GetItemRectMax);
     QUICK(GetItemRectSize);
     QUICK(GetItemFlags);
+
+    m.def(
+        IMFUNC(GetItemClickedCountWithSingleClickDelay),
+        "mouse_button"_a = 0,
+        "delay"_a = -1.0f
+    );
 
     // Viewports
     QUICK(GetMainViewport);

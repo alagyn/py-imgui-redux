@@ -13,6 +13,7 @@ else()
     set(PY_COMPONENTS Interpreter Development.Module)
 endif()
 
+set(Python_FIND_ABI "ANY" "ANY" "ANY" "ANY")
 find_package(Python
     COMPONENTS
     REQUIRED
