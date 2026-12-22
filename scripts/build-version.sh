@@ -42,6 +42,9 @@ case $PY_VERSION in
     3.12) PY_PATH=cp312-cp312 ;;
     3.13) PY_PATH=cp313-cp313 ;;
     3.14) PY_PATH=cp314-cp314 ;;
+    3.14t) PY_PATH=cp314-cp314t ;;
+    3.15) PY_PATH=cp315-cp315 ;;
+    3.15t) PY_PATH=cp315-cp315t ;;
     *) 
         echo "Invalid python version (try 3.12)"
         exit 1
