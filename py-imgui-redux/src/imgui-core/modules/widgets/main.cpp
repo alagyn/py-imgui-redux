@@ -351,6 +351,12 @@ void init_widgets_main(py::module& m)
     QUICK(GetItemRectSize);
     QUICK(GetItemFlags);
 
+    m.def(
+        IMFUNC(GetItemClickedCountWithSingleClickDelay),
+        "mouse_button"_a = 0,
+        "delay"_a = -1.0f
+    );
+
     // Viewports
     QUICK(GetMainViewport);
 

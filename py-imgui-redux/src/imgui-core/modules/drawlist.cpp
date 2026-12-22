@@ -24,13 +24,29 @@ void init_drawlist(py::module& m)
         // Primitives
         .def(DEF(ImDrawList, AddLine), "p1"_a, "p2"_a, "col"_a, "thickness"_a = 1.0f)
         .def(
+            DEF(ImDrawList, AddLineH),
+            "min_x"_a,
+            "max_x"_a,
+            "y"_a,
+            "col"_a,
+            "thickness"_a = 1.0f
+        )
+        .def(
+            DEF(ImDrawList, AddLineV),
+            "x"_a,
+            "min_y"_a,
+            "max_y"_a,
+            "col"_a,
+            "thickness"_a = 1.0f
+        )
+        .def(
             DEF(ImDrawList, AddRect),
             "p_min"_a,
             "p_max"_a,
             "col"_a,
             "rounding"_a = 0.0f,
-            "flags"_a = 0,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(
             DEF(ImDrawList, AddRectFilled),
@@ -158,21 +174,21 @@ void init_drawlist(py::module& m)
             [](ImDrawList* self,
                Vec2ListPtr points,
                ImU32 col,
-               ImDrawFlags flags,
-               float thickness)
+               float thickness,
+               ImDrawFlags flags)
             {
                 self->AddPolyline(
                     points->data(),
                     points->size(),
                     col,
-                    flags,
-                    thickness
+                    thickness,
+                    flags
                 );
             },
             "points"_a,
             "col"_a,
-            "flags"_a,
-            "thickness"_a
+            "thickness"_a,
+            "flags"_a
         )
         .def(
             "AddConvexPolyFilled",
@@ -314,8 +330,8 @@ void init_drawlist(py::module& m)
         .def(
             DEF(ImDrawList, PathStroke),
             "col"_a,
-            "flags"_a = 0,
-            "thickness"_a = 1.0f
+            "thickness"_a = 1.0f,
+            "flags"_a = 0
         )
         .def(
             DEF(ImDrawList, PathArcTo),
